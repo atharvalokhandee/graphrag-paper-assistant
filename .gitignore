@@ -18,3 +18,4 @@ data/chroma_store/
 
 # Streamlit
 .streamlit/
+src/lib/
