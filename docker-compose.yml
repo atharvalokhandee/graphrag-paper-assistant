@@ -1,0 +1,22 @@
+services:
+  graphrag-app:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      # Inside the container, "localhost" refers to the container itself, NOT
+      # your Mac -- so LM Studio (running on your host machine) must be reached
+      # via Docker's special DNS name "host.docker.internal" instead. This
+      # override takes precedence over whatever LMSTUDIO_BASE_URL is set to
+      # in your .env file, so your .env can stay correct for non-Docker runs.
+      LMSTUDIO_BASE_URL: http://host.docker.internal:1234/v1
+    extra_hosts:
+      # host.docker.internal works out of the box on Docker Desktop for Mac,
+      # but this line makes it work on Linux hosts too (harmless on Mac).
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Persist downloaded PDFs and the vector store across container restarts
+      - ./data:/app/data
+    restart: unless-stopped

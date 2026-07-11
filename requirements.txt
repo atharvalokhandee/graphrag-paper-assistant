@@ -12,3 +12,6 @@ pyvis==0.3.2
 python-dotenv==1.0.1
 tenacity==8.5.0
 pydantic==2.8.2
+openai==1.51.0
+
+httpx==0.27.2
